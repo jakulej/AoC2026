@@ -1,0 +1,15 @@
+[package]
+name = "AoC2026"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+
+
+[[bin]]
+name = "task1a"
+path = "./src/01/01a.rs"
+
+[[bin]]
+name = "task1b"
+path = "./src/01/01b.rs"
