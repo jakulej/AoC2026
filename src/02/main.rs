@@ -2,6 +2,7 @@ mod a;
 mod b;
 
 const EXAMPLE: &[u8] = include_bytes!("example.txt");
+const EXAMPLE2: &[u8] = include_bytes!("example2.txt");
 const INPUT: &[u8] = include_bytes!("input");
 const DAY: &str = "Day 2";
 
@@ -10,7 +11,7 @@ fn main() {
     println!("Example: {}",a::resolve(EXAMPLE));
     println!("Input: {}",a::resolve(INPUT));
 
-    // println!("\nTask B:");
-    // println!("Example: {}",b::resolve(EXAMPLE));
-    // println!("Input: {}",b::resolve(INPUT));
+    println!("\nTask B:");
+    println!("Example: {}",b::resolve(EXAMPLE2));
+    println!("Input: {}",b::resolve(INPUT));
 }
