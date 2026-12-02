@@ -1,54 +1,25 @@
-const MAX_DIAL: usize = 99;
+use std::collections::HashMap;
 
 pub fn resolve(input: &[u8]) -> String {
-    let mut dial = 50usize;
-    let mut counter = 0usize;
-
+    let mut counter: HashMap<&[u8], u8> = HashMap::new();
     input
-        .split(|b| b == &b'\n') //Podzielenie pliku na linijki
+        .split(|b| b == &b'\n')
         .for_each(|line| {
-            if let Some((direction, distance)) = line.split_first() {
-                let distance: usize = str::from_utf8(distance).unwrap().parse().unwrap();
-                let (pointing_0_times, dial_result) = match direction {
-                    b'L' => subtract(dial, distance),
-                    b'R' => add(dial, distance),
-                    _ => (0usize, 0usize),
-                };
-                dial = dial_result;
-                print!("Rotation {:?}{}, pointed {} times",*direction as char,distance,pointing_0_times);
-                print!(" - Ended on {}",dial);
-                counter += pointing_0_times;
-                if dial == 0 {
-                    counter += 1;
-                }
-                print!(" - Counter: {}\n",counter);
-            }
+            *counter.entry(line).or_insert(0) += 1;
         });
-    counter.to_string()
-}
-fn subtract(dial: usize, distance: usize) -> (usize, usize) {
 
-    let (mut pointing_0_times, distance) = correct_ditance(distance);
-    let new_dial= dial.checked_sub(distance)
-        .unwrap_or_else(|| {
-            pointing_0_times += 1;
-            MAX_DIAL - (distance - dial) + 1
-        });
-    (pointing_0_times, new_dial)
-}
-fn add(dial: usize, distance: usize) -> (usize, usize) {
-    let (mut pointing_0_times, distance) = correct_ditance(distance);
+    let mut vec: Vec<(&[u8], u8)> = counter.into_iter().collect();
+    vec.sort_by(|a,b| b.1.cmp(&a.1));
 
-    let result = dial + distance;
-    if result > MAX_DIAL {
-        pointing_0_times += 1;
-        (pointing_0_times,result - MAX_DIAL - 1)
-    } else {
-        (0,result)
-    }
-}
+    vec
+    .into_iter()
+    .take(3)
+    .map(|(a,b)| char_to_digit(a))
+    .product::<usize>()
+    .to_string()
 
-fn correct_ditance(distance: usize) -> (usize,usize) {
-    (   distance.div_ceil(MAX_DIAL) - 1, //Times pointer pointed at 0
-        distance % (MAX_DIAL + 1)) // Distance to move pointer
+}
+fn char_to_digit(char: &[u8]) -> usize {
+    char.iter()
+    .fold(0usize, |acc, &b| acc * 10 + (b - b'0') as usize)
 }
