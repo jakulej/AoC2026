@@ -11,7 +11,7 @@ pub fn resolve(input: &[u8]) -> String {
 
     vec.into_iter()
         .take(3)
-        .map(|(a, b)| char_to_digit(a))
+        .map(|(a, _)| char_to_digit(a))
         .product::<usize>()
         .to_string()
 }
