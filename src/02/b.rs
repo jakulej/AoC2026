@@ -1,4 +1,4 @@
-use std::{collections::HashMap, print, println};
+use std::collections::HashMap;
 
 pub fn resolve(input: &[u8]) -> String {
     let color_order: HashMap<u8, usize> = HashMap::from([
