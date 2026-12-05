@@ -16,7 +16,6 @@ fn get_min_instruction(barcode: &[u8]) -> usize{
     while !is_instruction_correct(&instruction, barcode){
         instruction.push(barcode[instruction.len()]);
     }
-    // /println!("Barcode: {:?}, min_instruction: {}",barcode.to_ascii_lowercase(),instruction.len());
     instruction.len()
 }
 fn is_instruction_correct(instruction: &Vec<u8>, barcode: &[u8]) -> bool {
