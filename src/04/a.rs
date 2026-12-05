@@ -1,5 +1,3 @@
-use std::println;
-
 const ANY_INSTRUCTION: u8 = b'?';
 
 pub fn resolve(input: &[u8]) -> String {
