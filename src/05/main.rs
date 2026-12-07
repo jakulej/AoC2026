@@ -12,5 +12,5 @@ fn main() {
 
     println!("\nTask B:");
     println!("Example: {}",b::resolve(EXAMPLE));
-//     println!("Input: {}",b::resolve(INPUT));
+     println!("Input: {}",b::resolve(INPUT));
 }
